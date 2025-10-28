@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-28T07:52:33.018Z",
+    "end": "2025-10-28T07:52:36.924Z",
+    "duration": 3906,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "52468c80-534b-4d61-bbfc-859dbee28f11",
+      "title": "",
+      "fullFile": "C:\\Users\\denan\\OneDrive\\Documents\\Bootcamp QA\\Sesi9_DenaniraTafida\\test\\sauceDemo.js",
+      "file": "\\test\\sauceDemo.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1c2f8e7b-8b76-493c-b4d6-04068764fd16",
+          "title": "SauceDemo Web UI Automation",
+          "fullFile": "C:\\Users\\denan\\OneDrive\\Documents\\Bootcamp QA\\Sesi9_DenaniraTafida\\test\\sauceDemo.js",
+          "file": "\\test\\sauceDemo.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"SauceDemo Web UI Automation\"",
+              "fullTitle": "SauceDemo Web UI Automation \"before all\" hook in \"SauceDemo Web UI Automation\"",
+              "timedOut": false,
+              "duration": 747,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "bb1bfa5d-49bf-4269-b83c-01254a79f7bd",
+              "parentUUID": "1c2f8e7b-8b76-493c-b4d6-04068764fd16",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"SauceDemo Web UI Automation\"",
+              "fullTitle": "SauceDemo Web UI Automation \"after all\" hook in \"SauceDemo Web UI Automation\"",
+              "timedOut": false,
+              "duration": 113,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "992cee9e-2ef3-4a3b-b28b-80de2e51319f",
+              "parentUUID": "1c2f8e7b-8b76-493c-b4d6-04068764fd16",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should login successfully",
+              "fullTitle": "SauceDemo Web UI Automation should login successfully",
+              "timedOut": false,
+              "duration": 837,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"https://www.saucedemo.com/\");\nawait driver.findElement(By.id(\"user-name\")).sendKeys(\"standard_user\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"secret_sauce\");\nawait driver.findElement(By.id(\"login-button\")).click();\nconst inventory = await driver.wait(\n  until.elementLocated(By.id(\"inventory_container\")),\n  5000\n);\nexpect(await inventory.isDisplayed()).to.be.true;",
+              "err": {},
+              "uuid": "62716531-f119-45a7-9cb7-e99f722a640e",
+              "parentUUID": "1c2f8e7b-8b76-493c-b4d6-04068764fd16",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should sort products from A to Z",
+              "fullTitle": "SauceDemo Web UI Automation should sort products from A to Z",
+              "timedOut": false,
+              "duration": 2199,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Klik dropdown sort\nconst dropdown = await driver.findElement(By.css(\".product_sort_container\"));\nawait dropdown.click();\n// Pilih opsi A-Z (value = az)\nconst optionAZ = await driver.findElement(By.css(\"option[value='az']\"));\nawait optionAZ.click();\n// Tunggu sorting selesai\nawait driver.sleep(2000);\n// Ambil semua item (fresh)\nconst elements = await driver.findElements(By.css(\".inventory_item_name\"));\nconst names = [];\nfor (let el of elements) {\n  names.push(await el.getText());\n}\nconsole.log(\"Actual:\", names);\nconst sortedNames = [...names].sort();\nconsole.log(\"Sorted:\", sortedNames);\nexpect(names).to.deep.equal(sortedNames);",
+              "err": {},
+              "uuid": "604d9c45-faff-45a4-aae4-334c5144809a",
+              "parentUUID": "1c2f8e7b-8b76-493c-b4d6-04068764fd16",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "62716531-f119-45a7-9cb7-e99f722a640e",
+            "604d9c45-faff-45a4-aae4-334c5144809a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3036,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.4"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.0"
+    }
+  }
+}
